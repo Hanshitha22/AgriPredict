@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Crop Recommendation</h2>
+<form method="POST">
+    <div class="mb-3"><input class="form-control" name="N" placeholder="Nitrogen"></div>
+    <div class="mb-3"><input class="form-control" name="P" placeholder="Phosphorus"></div>
+    <div class="mb-3"><input class="form-control" name="K" placeholder="Potassium"></div>
+    <div class="mb-3"><input class="form-control" name="temperature" placeholder="Temperature (°C)"></div>
+    <div class="mb-3"><input class="form-control" name="humidity" placeholder="Humidity (%)"></div>
+    <div class="mb-3"><input class="form-control" name="rainfall" placeholder="Rainfall (mm)"></div>
+    <div class="mb-3"><input class="form-control" name="ph" placeholder="pH"></div>
+    <button class="btn btn-success" type="submit">Predict</button>
+</form>
+
+{% if result %}
+<div class="alert alert-info mt-3">
+    Recommended Crop: <strong>{{ result }}</strong>
+</div>
+{% elif error %}
+<div class="alert alert-danger mt-3">
+    {{ error }}
+</div>
+{% endif %}
+{% endblock %}

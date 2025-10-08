@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation & Yield Estimation</title>
+</head>
+<body>
+    <h1>🌱 Crop Recommendation</h1>
+    <form action="/crop" method="post">
+        Nitrogen: <input type="number" name="N" step="any"><br>
+        Phosphorus: <input type="number" name="P" step="any"><br>
+        Potassium: <input type="number" name="K" step="any"><br>
+        Temperature: <input type="number" name="temperature" step="any"><br>
+        pH: <input type="number" name="ph" step="any"><br>
+        Rainfall: <input type="number" name="rainfall" step="any"><br>
+        <button type="submit">Recommend Crop</button>
+    </form>
+
+    <hr>
+<h1>🌾 Yield Estimation</h1>
+<form action="/yield" method="post">
+    Year: <input type="number" name="year" required><br>
+    Area (Hectares): <input type="number" name="area" step="any" required><br>
+    Production (Tons): <input type="number" name="production" step="any" required><br>
+    Annual Rainfall: <input type="number" name="rainfall" step="any" required><br>
+    Fertilizer (kg): <input type="number" name="fertilizer" step="any" required><br>
+    Pesticide (kg): <input type="number" name="pesticide" step="any" required><br>
+    Crop: <input type="text" name="crop" required><br>
+    Season: <input type="text" name="season" required><br>
+    State: <input type="text" name="state" required><br>
+</form>
+
+        <button type="submit">Estimate Yield</button>
+    </form>
+</body>
+</html>
