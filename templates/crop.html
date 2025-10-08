@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendation - AgriPredict{% endblock %}
+
+{% block content %}
+<div class="page-section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">🌱 Crop Recommendation</h1>
+            <p class="page-subtitle">Enter soil and climate parameters to get the best crop recommendation</p>
+        </div>
+
+        <div class="form-result-wrapper">
+            <div class="form-container">
+                <form method="POST" class="prediction-form">
+                    <div class="form-section">
+                        <h3 class="section-title">Soil Nutrients</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="N">Nitrogen (N)</label>
+                                <input type="number" step="any" id="N" name="N" class="form-control" placeholder="e.g., 90" required>
+                                <span class="form-hint">Nitrogen content ratio in soil</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="P">Phosphorus (P)</label>
+                                <input type="number" step="any" id="P" name="P" class="form-control" placeholder="e.g., 42" required>
+                                <span class="form-hint">Phosphorus content ratio in soil</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="K">Potassium (K)</label>
+                                <input type="number" step="any" id="K" name="K" class="form-control" placeholder="e.g., 43" required>
+                                <span class="form-hint">Potassium content ratio in soil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Climate & Soil Conditions</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="temperature">Temperature (°C)</label>
+                                <input type="number" step="any" id="temperature" name="temperature" class="form-control" placeholder="e.g., 20.8" required>
+                                <span class="form-hint">Average temperature</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="rainfall">Rainfall (mm)</label>
+                                <input type="number" step="any" id="rainfall" name="rainfall" class="form-control" placeholder="e.g., 202.9" required>
+                                <span class="form-hint">Annual rainfall</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="ph">pH Level</label>
+                                <input type="number" step="any" id="ph" name="ph" class="form-control" placeholder="e.g., 6.5" required>
+                                <span class="form-hint">Soil pH (0-14)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">🔍 Get Recommendation</button>
+                </form>
+            </div>
+
+            {% if result %}
+            <div class="result-container success-result">
+                <div class="result-icon">✅</div>
+                <h3>Recommended Crop</h3>
+                <div class="result-crop">{{ result }}</div>
+                <p class="result-message">This crop is best suited for your soil and climate conditions!</p>
+            </div>
+            {% elif error %}
+            <div class="result-container error-result">
+                <div class="result-icon">⚠️</div>
+                <h3>Error</h3>
+                <p class="error-message">{{ error }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">Smart Agriculture</span><br>
+                AI-Powered Predictions
+            </h1>
+            <p class="hero-subtitle">Maximize your harvest with data-driven crop recommendations and accurate yield estimations</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card crop-card">
+                <div class="card-icon">🌱</div>
+                <h2>Crop Recommendation</h2>
+                <p>Get personalized crop suggestions based on soil nutrients, pH levels, and climate conditions</p>
+                <a href="/crop" class="btn btn-primary">Start Prediction</a>
+            </div>
+
+            <div class="feature-card yield-card">
+                <div class="card-icon">📊</div>
+                <h2>Yield Estimation</h2>
+                <p>Predict crop yields using historical data, fertilizer usage, and environmental factors</p>
+                <a href="/yield" class="btn btn-secondary">Estimate Yield</a>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Crops Supported</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">States Covered</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Yield Estimation - AgriPredict{% endblock %}
+
+{% block content %}
+<div class="page-section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📊 Yield Estimation</h1>
+            <p class="page-subtitle">Predict crop yield based on cultivation parameters</p>
+        </div>
+
+        <div class="form-result-wrapper">
+            <div class="form-container">
+                <form method="POST" class="prediction-form">
+                    <div class="form-section">
+                        <h3 class="section-title">Basic Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="year">Year</label>
+                                <input type="number" id="year" name="year" class="form-control" value="2025" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="area">Area (Hectares)</label>
+                                <input type="number" step="any" id="area" name="area" class="form-control" placeholder="e.g., 100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rainfall">Annual Rainfall (mm)</label>
+                                <input type="number" step="any" id="rainfall" name="rainfall" class="form-control" placeholder="e.g., 1000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Inputs & Resources</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fertilizer">Fertilizer (kg/ha)</label>
+                                <input type="number" step="any" id="fertilizer" name="fertilizer" class="form-control" placeholder="e.g., 150" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pesticide">Pesticide (kg/ha)</label>
+                                <input type="number" step="any" id="pesticide" name="pesticide" class="form-control" placeholder="e.g., 5" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Crop & Location Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="crop">Crop</label>
+                                <select id="crop" name="crop" class="form-control" required>
+                                    <option value="">Select Crop</option>
+                                    <option value="Rice">Rice</option>
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Maize">Maize</option>
+                                    <option value="Jowar">Jowar</option>
+                                    <option value="Bajra">Bajra</option>
+                                    <option value="Cotton">Cotton</option>
+                                    <option value="Sugarcane">Sugarcane</option>
+                                    <option value="Groundnut">Groundnut</option>
+                                    <option value="Potato">Potato</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="season">Season</label>
+                                <select id="season" name="season" class="form-control" required>
+                                    <option value="">Select Season</option>
+                                    <option value="Kharif">Kharif</option>
+                                    <option value="Rabi">Rabi</option>
+                                    <option value="Summer">Summer</option>
+                                    <option value="Winter">Winter</option>
+                                    <option value="Whole Year">Whole Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <select id="state" name="state" class="form-control" required>
+                                    <option value="">Select State</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Meghalaya">Meghalaya</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary btn-large">📈 Estimate Yield</button>
+                </form>
+            </div>
+
+            {% if result %}
+            <div class="result-container success-result">
+                <div class="result-icon">🌾</div>
+                <h3>Estimated Yield</h3>
+                <div class="result-yield">{{ result }} <span class="unit">tons/ha</span></div>
+                {% if crop %}
+                <p class="result-message">Expected yield for {{ crop }}</p>
+                {% endif %}
+            </div>
+            {% elif error %}
+            <div class="result-container error-result">
+                <div class="result-icon">⚠️</div>
+                <h3>Error</h3>
+                <p class="error-message">{{ error }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
